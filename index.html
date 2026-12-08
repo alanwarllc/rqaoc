@@ -1,0 +1,685 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Rawdat Al-Quran Academy — Orange County</title>
+<meta name="description" content="Rawdat Al-Quran Academy Orange County — rooted in tradition, guided by knowledge. Hifz ul Quran, Deeni Taleem and core academics in one school day.">
+<link rel="icon" href="favicon.png" type="image/png">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Playfair+Display:ital,wght@0,400;0,500;0,600;0,700;1,400;1,600&family=Montserrat:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+<style>
+  :root{
+    --navy:#00275D;
+    --gold:#DDA900;
+    --maroon:#7A1F2B;
+    --mist:#F3F6F9;
+    --slate:#828EA5;
+    --body:#26364A;
+    --line:#E2E8F0;
+    --maxw:1140px;
+  }
+  *{box-sizing:border-box}
+  body{
+    margin:0;background:#fff;color:var(--body);
+    font-family:"Montserrat",sans-serif;font-size:16px;line-height:1.75;font-weight:400;
+    -webkit-font-smoothing:antialiased;
+  }
+  h1,h2,h3,h4{font-family:"Playfair Display",serif;font-weight:600;color:var(--navy);line-height:1.25;margin:0 0 .5em}
+  h1{font-size:48px}
+  h2{font-size:36px}
+  h3{font-size:21px;color:var(--maroon)}
+  p{margin:0 0 1.2em}
+  a{color:var(--navy)}
+  img{max-width:100%;display:block}
+  .wrap{max-width:var(--maxw);margin:0 auto;padding:0 24px}
+  a:focus-visible,button:focus-visible,summary:focus-visible,input:focus-visible,select:focus-visible,textarea:focus-visible{outline:2px solid var(--gold);outline-offset:3px}
+
+  /* ---------- top bar ---------- */
+  .topbar{background:#fff;text-align:center;padding:16px 0 10px;font-size:14px}
+  .topbar div{margin:5px 0;color:var(--body)}
+  .topbar a{text-decoration:none}
+  .topbar a:hover{color:var(--gold)}
+  .topbar .ic{color:var(--navy);margin-right:7px}
+
+  /* ---------- nav ---------- */
+  header{position:sticky;top:0;z-index:70;background:#fff;border-top:1px solid var(--line);border-bottom:1px solid var(--line)}
+  nav ul{list-style:none;display:flex;flex-wrap:wrap;justify-content:center;gap:4px;margin:0;padding:14px 0}
+  nav li{position:relative}
+  nav a,nav .drop-toggle{
+    display:block;padding:8px 16px;font-size:15px;font-weight:500;color:var(--navy);
+    text-decoration:none;background:none;border:0;font-family:inherit;cursor:pointer;
+  }
+  nav a:hover,nav .drop-toggle:hover{color:var(--gold)}
+  nav a.active{color:var(--gold)}
+  .caret{font-size:10px;margin-left:5px}
+  .drop{position:absolute;left:0;top:100%;min-width:235px;background:#fff;border:1px solid var(--line);
+        box-shadow:0 10px 26px rgba(0,39,93,.12);padding:6px 0;display:none;text-align:left}
+  li.open>.drop{display:block}
+  .drop a{padding:9px 18px;font-weight:400;font-size:14px}
+  .hamburger{display:none;margin:12px auto;background:#fff;border:1px solid var(--line);
+             padding:9px 16px;font-family:inherit;font-size:14px;color:var(--navy);cursor:pointer;border-radius:4px}
+
+  /* ---------- hero ---------- */
+  .hero{background:var(--mist);text-align:center;padding:52px 0 64px}
+  .hero-logo{width:230px;margin:0 auto 26px}
+  .hero h1{font-size:56px;margin-bottom:.18em}
+  .sr-only{position:absolute;width:1px;height:1px;padding:0;margin:-1px;overflow:hidden;clip:rect(0 0 0 0);white-space:nowrap;border:0}
+  .hero .tagline{font-family:"Playfair Display",serif;font-style:italic;font-weight:600;
+                 color:var(--maroon);font-size:21px;margin:0}
+  .hero .sublocale{font-size:13px;letter-spacing:.22em;text-transform:uppercase;color:var(--slate);margin:18px 0 0;font-weight:600}
+
+  /* ---------- sections ---------- */
+  section{padding:62px 0}
+  .mist{background:var(--mist)}
+  .center{text-align:center}
+  .center h2{margin-bottom:34px}
+  .page-head{background:var(--mist);text-align:center;padding:52px 0}
+  .page-head h1{margin-bottom:.15em}
+  .page-head p{margin:0;color:var(--slate);font-size:15px}
+
+  /* ---------- tabs (What's New) ---------- */
+  .tabrow{display:flex;justify-content:center;gap:16px;flex-wrap:wrap;margin-bottom:34px}
+  .tabrow button{
+    font-family:inherit;font-size:15px;font-weight:600;color:#fff;background:var(--navy);
+    border:0;border-radius:0 0 8px 8px;padding:14px 30px;cursor:pointer;
+  }
+  .tabrow button[aria-selected="true"]{background:var(--gold)}
+  .tabpanel{display:none}
+  .tabpanel.on{display:block}
+
+  .cards{display:grid;grid-template-columns:repeat(3,1fr);gap:26px}
+  .card{background:#fff;border:1px solid var(--line);box-shadow:0 2px 10px rgba(0,0,0,.05);padding:26px 24px;display:flex;flex-direction:column}
+  .mist .card{background:#fff}
+  .card h3{margin-bottom:8px}
+  .card p{font-size:15px;margin-bottom:16px}
+  .card .date{font-size:13px;color:var(--slate);border-top:1px solid var(--line);padding-top:12px;margin:auto 0 0}
+  .card .more{font-size:14px;font-weight:600;color:var(--navy);text-decoration:none;margin-bottom:14px}
+  .card .more:hover{color:var(--gold)}
+
+  /* ---------- about / carousel ---------- */
+  .two-col{display:grid;grid-template-columns:1fr 1fr;gap:50px;align-items:start}
+  .two-col h2{color:var(--maroon)}
+  .two-col strong{color:var(--navy)}
+  .slider{position:relative;border-radius:12px;overflow:hidden;box-shadow:0 6px 20px rgba(0,39,93,.14);aspect-ratio:512/400;background:var(--navy)}
+  .slide{position:absolute;inset:0;display:none;align-items:center;justify-content:center;color:#fff;
+         font-size:14px;text-align:center;padding:20px;background:linear-gradient(140deg,#0b3a7a,#00275D)}
+  .slide.on{display:flex}
+  .slide img{width:100%;height:100%;object-fit:cover}
+  .slider .arrow{position:absolute;top:50%;transform:translateY(-50%);background:rgba(255,255,255,.75);
+                 border:0;width:34px;height:52px;cursor:pointer;color:var(--navy);font-size:20px;line-height:1}
+  .slider .prev{left:0}.slider .next{right:0}
+
+  /* ---------- buttons ---------- */
+  .btn{display:inline-block;padding:14px 30px;font-size:15px;font-weight:600;text-decoration:none;border-radius:4px}
+  .btn-gold{background:var(--gold);color:#fff}
+  .btn-gold:hover{background:#c69700}
+  .btn-navy{background:var(--navy);color:#fff}
+  .btn-navy:hover{background:#013b85}
+  .btn-row{display:flex;gap:14px;justify-content:center;flex-wrap:wrap;margin-top:28px}
+
+  /* ---------- three features ---------- */
+  .feat{display:grid;grid-template-columns:repeat(3,1fr);gap:30px;text-align:center}
+  .feat .item{padding:34px 24px;background:#fff;border-top:4px solid var(--gold);box-shadow:0 2px 12px rgba(0,0,0,.06)}
+  .feat h3{color:var(--navy);font-size:22px}
+  .feat p{font-size:15px;margin:0}
+
+  /* ---------- stats ---------- */
+  .stats{display:grid;grid-template-columns:repeat(4,1fr);gap:24px;text-align:center}
+  .stats b{display:block;font-family:"Playfair Display",serif;font-size:40px;color:var(--navy);line-height:1.1}
+  .stats span{font-size:14px;color:var(--slate)}
+
+  /* ---------- tables ---------- */
+  table{width:100%;border-collapse:collapse;background:#fff;font-size:15px;margin-bottom:44px}
+  caption{text-align:left;font-family:"Playfair Display",serif;font-size:22px;color:var(--maroon);padding-bottom:12px;font-weight:600}
+  th,td{padding:12px 15px;border:1px solid var(--line);text-align:left}
+  thead th{background:var(--navy);color:#fff;font-weight:600;font-size:14px}
+  tbody tr:nth-child(even){background:var(--mist)}
+
+  /* ---------- faq ---------- */
+  details{border-bottom:1px solid var(--line);padding:16px 0}
+  summary{cursor:pointer;font-family:"Playfair Display",serif;font-weight:600;font-size:20px;color:var(--maroon);
+          list-style:none;display:flex;gap:14px}
+  summary::-webkit-details-marker{display:none}
+  summary::before{content:"+";color:var(--gold);font-family:"Montserrat",sans-serif;font-weight:700}
+  details[open] summary::before{content:"–"}
+  details p{margin:12px 0 0 26px;font-size:15px}
+
+  /* ---------- contact ---------- */
+  .info dt{font-weight:700;font-size:13px;letter-spacing:.08em;text-transform:uppercase;color:var(--slate);margin-top:22px}
+  .info dd{margin:4px 0 0;font-size:16px;color:var(--body)}
+  label{display:block;font-size:14px;font-weight:600;color:var(--navy);margin:16px 0 6px}
+  input,select,textarea{width:100%;padding:12px 14px;border:1px solid var(--line);font-family:inherit;font-size:15px;background:#fff}
+  textarea{min-height:140px;resize:vertical}
+  .note{font-size:13px;color:var(--slate);margin-top:14px}
+
+  /* ---------- footer ---------- */
+  .footnav{background:#fff;border-top:1px solid var(--line);padding:18px 0}
+  .footnav ul{list-style:none;display:flex;justify-content:center;gap:28px;margin:0;padding:0;flex-wrap:wrap}
+  .footnav a{font-size:14px;color:var(--navy);text-decoration:none;font-weight:500}
+  .footnav a:hover{color:var(--gold)}
+  footer{background:var(--slate);color:#fff;padding:44px 0;text-align:center;font-size:14px}
+  .foot-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:30px}
+  footer strong{display:block;margin-bottom:8px;font-weight:600}
+  footer a{color:#fff;text-decoration:none}
+  footer a:hover{color:#FFE9A3}
+
+  .page{display:none}
+  .page.active{display:block}
+
+  @media(max-width:900px){
+    .hero h1{font-size:36px}
+    h1{font-size:34px}h2{font-size:28px}
+    .cards,.feat,.two-col,.foot-grid{grid-template-columns:1fr}
+    .stats{grid-template-columns:repeat(2,1fr)}
+    .hamburger{display:block}
+    nav{display:none}
+    nav.open{display:block}
+    nav ul{flex-direction:column;align-items:stretch;padding:0 0 14px}
+    nav a,nav .drop-toggle{text-align:left;width:100%}
+    .drop{position:static;border:0;box-shadow:none;padding-left:16px}
+    .tabrow button{flex:1 1 100%}
+  }
+</style>
+</head>
+<body>
+
+<div class="topbar">
+  <div><span class="ic">✉</span><a href="mailto:info@rqaoc.org">info@rqaoc.org</a></div>
+  <div><span class="ic">✆</span><a href="tel:+10000000000">(000) 000-0000</a></div>
+  <div><span class="ic">◉</span>[Street address], Orange County, CA [ZIP]</div>
+</div>
+
+<header>
+  <div class="wrap">
+    <button class="hamburger" aria-expanded="false" aria-controls="mainnav">☰ Menu</button>
+    <nav id="mainnav" aria-label="Main">
+      <ul>
+        <li><a href="#home" data-link="home">Home</a></li>
+        <li>
+          <button class="drop-toggle" aria-expanded="false">Parent Resources <span class="caret">▾</span></button>
+          <div class="drop">
+            <a href="#elementary" data-link="elementary">Elementary Classes</a>
+            <a href="#secondary" data-link="secondary">Secondary Classes</a>
+            <a href="#calendar" data-link="calendar">Yearly Calendar</a>
+            <a href="#lunch" data-link="lunch">Monthly Lunch Menu</a>
+          </div>
+        </li>
+        <li>
+          <button class="drop-toggle" aria-expanded="false">Forms <span class="caret">▾</span></button>
+          <div class="drop">
+            <a href="#forms" data-link="forms">Admission Application</a>
+            <a href="#forms" data-link="forms">Student Leave Request</a>
+            <a href="#forms" data-link="forms">Immunization Requirements</a>
+            <a href="#forms" data-link="forms">Records Request</a>
+          </div>
+        </li>
+        <li><a href="#faqs" data-link="faqs">FAQs</a></li>
+        <li><a href="#competitions" data-link="competitions">Academic Competitions</a></li>
+        <li><a href="#blog" data-link="blog">RQA Blog</a></li>
+        <li><a href="#why" data-link="why">Why RQA?</a></li>
+        <li><a href="#contact" data-link="contact">Contact Us</a></li>
+      </ul>
+    </nav>
+  </div>
+</header>
+
+<main>
+
+<!-- =================== HOME =================== -->
+<div class="page active" id="page-home">
+
+  <div class="hero">
+    <div class="wrap">
+      <img class="hero-logo" src="rqa-oc-logo.png" alt="Rawdat Al-Quran Academy — Orange County">
+      <h1 class="sr-only">Rawdat Al-Quran Academy — Orange County</h1>
+      <p class="tagline">Rooted in Tradition, Guided by Knowledge</p>
+      <p class="sublocale">Orange County, California</p>
+    </div>
+  </div>
+
+  <section class="center">
+    <div class="wrap">
+      <h2>What's New</h2>
+      <div class="tabrow" role="tablist">
+        <button role="tab" aria-selected="true" data-tab="t1">Important Update</button>
+        <button role="tab" aria-selected="false" data-tab="t2">Latest Posts</button>
+        <button role="tab" aria-selected="false" data-tab="t3">Academic Competitions</button>
+      </div>
+
+      <div class="tabpanel on" id="t1">
+        <div class="cards">
+          <article class="card" style="text-align:left">
+            <h3>Admissions open — 2026–2027</h3>
+            <p>Applications for kindergarten through grade 8 are being accepted now. Campus visits run on weekday mornings while classes are in session.</p>
+            <a class="more" href="#admissions" data-link="admissions">Read More »</a>
+            <p class="date">December 1, 2026</p>
+          </article>
+          <article class="card" style="text-align:left">
+            <h3>Winter break timings</h3>
+            <p>School closes for winter break and reopens in January. Office hours during the break are limited — email is the fastest way to reach us.</p>
+            <a class="more" href="#calendar" data-link="calendar">Read More »</a>
+            <p class="date">November 24, 2026</p>
+          </article>
+          <article class="card" style="text-align:left">
+            <h3>Parent–teacher conferences</h3>
+            <p>Sign-up sheets for the next round of conferences are available at the front office. Each family is given a fifteen-minute slot.</p>
+            <a class="more" href="#contact" data-link="contact">Read More »</a>
+            <p class="date">November 10, 2026</p>
+          </article>
+        </div>
+      </div>
+
+      <div class="tabpanel" id="t2">
+        <div class="cards">
+          <article class="card" style="text-align:left">
+            <h3>The Journey to STEM</h3>
+            <p>How a weekly lab block grew into a full project-based science programme across the elementary grades.</p>
+            <a class="more" href="#blog" data-link="blog">Read More »</a>
+            <p class="date">October 18, 2026</p>
+          </article>
+          <article class="card" style="text-align:left">
+            <h3>Hifz completion majlis</h3>
+            <p>Students marked their milestones with a majlis attended by parents and members of the jamaat.</p>
+            <a class="more" href="#blog" data-link="blog">Read More »</a>
+            <p class="date">June 6, 2026</p>
+          </article>
+          <article class="card" style="text-align:left">
+            <h3>Open House 2026–2027</h3>
+            <p>Prospective families toured classrooms and heard current students describe their own school day.</p>
+            <a class="more" href="#blog" data-link="blog">Read More »</a>
+            <p class="date">March 1, 2026</p>
+          </article>
+        </div>
+      </div>
+
+      <div class="tabpanel" id="t3">
+        <div class="cards">
+          <article class="card" style="text-align:left">
+            <h3>Lisan ud Dawat Fast Reading</h3>
+            <p>Grades 3 through 8 competed in fluency and comprehension, with the youngest group reading before an audience for the first time.</p>
+            <a class="more" href="#competitions" data-link="competitions">Read More »</a>
+            <p class="date">April 12, 2026</p>
+          </article>
+          <article class="card" style="text-align:left">
+            <h3>Brain-a-Thon 2026</h3>
+            <p>Grade 4 and grade 5 teams took on a timed knowledge challenge across subjects, scored on teamwork as well as answers.</p>
+            <a class="more" href="#competitions" data-link="competitions">Read More »</a>
+            <p class="date">February 20, 2026</p>
+          </article>
+          <article class="card" style="text-align:left">
+            <h3>Science Buddies — Ball Run</h3>
+            <p>Grade 5 designed, built, and tested ramps, changing one variable at a time and recording the results.</p>
+            <a class="more" href="#competitions" data-link="competitions">Read More »</a>
+            <p class="date">January 27, 2026</p>
+          </article>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <section class="mist">
+    <div class="wrap two-col">
+      <div>
+        <h2>About Us</h2>
+        <p>At <strong>Rawdat Al-Quran Academy Orange County</strong>, we are committed to an education that meets the needs of every student individually. Our school develops the whole child, building confidence, adaptability, and resilience. <strong>Rooted in Islamic and Fatemi culture, principles, and values</strong>, our approach nurtures young people who grow both academically and spiritually.</p>
+        <p>We blend secular education with <strong>Hifz ul Quran</strong> and <strong>Deeni Taleem</strong> in a single balanced curriculum. Our goal is to prepare students to thrive in their own community and beyond it, as capable and compassionate contributors. Small class sizes mean every child receives personal attention in a supportive environment.</p>
+      </div>
+      <div class="slider" id="slider">
+        <div class="slide on">Photo 1 — classroom<br>(replace with your own image)</div>
+        <div class="slide">Photo 2 — hifz session</div>
+        <div class="slide">Photo 3 — science project</div>
+        <div class="slide">Photo 4 — school event</div>
+        <button class="arrow prev" aria-label="Previous photo">‹</button>
+        <button class="arrow next" aria-label="Next photo">›</button>
+      </div>
+    </div>
+  </section>
+
+  <section class="center">
+    <div class="wrap">
+      <h2>Three Strands, One Day</h2>
+      <div class="feat">
+        <div class="item">
+          <h3>Hifz ul Quran</h3>
+          <p>Daily sabaq, sabqi, and manzil with qualified huffaz. Tajweed is corrected from the first ayat, and progress is shared with parents each term.</p>
+        </div>
+        <div class="item">
+          <h3>Deeni Taleem</h3>
+          <p>Aqaid, fiqh, seerat, duas, and Lisan ud Dawat — taught so children understand what they read and can use it at home and in masjid.</p>
+        </div>
+        <div class="item">
+          <h3>Core Academics</h3>
+          <p>English language arts, mathematics, science, and social studies aligned to California standards, with hands-on STEM projects in every grade.</p>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <section class="mist">
+    <div class="wrap">
+      <div class="stats">
+        <div><b>K–8</b><span>Grades served</span></div>
+        <div><b>12:1</b><span>Students per teacher</span></div>
+        <div><b>8:00–3:30</b><span>School day</span></div>
+        <div><b>2020</b><span>Year founded</span></div>
+      </div>
+      <div class="btn-row">
+        <a class="btn btn-navy" href="#admissions" data-link="admissions">Apply for Admission</a>
+        <a class="btn btn-gold" href="#contact" data-link="contact">Schedule A Visit</a>
+      </div>
+    </div>
+  </section>
+</div>
+
+<!-- =================== ELEMENTARY =================== -->
+<div class="page" id="page-elementary">
+  <div class="page-head"><div class="wrap"><h1>Elementary Classes</h1><p>Kindergarten through Grade 5 · 2026–2027</p></div></div>
+  <section><div class="wrap">
+    <table>
+      <caption>Weekly Schedule — Grades K to 5</caption>
+      <thead><tr><th>Time</th><th>Monday – Thursday</th><th>Friday</th></tr></thead>
+      <tbody>
+        <tr><td>8:00 – 8:15</td><td>Assembly and dua</td><td>Assembly and dua</td></tr>
+        <tr><td>8:15 – 9:45</td><td>Hifz — sabaq and sabqi</td><td>Hifz — manzil revision</td></tr>
+        <tr><td>9:45 – 10:00</td><td>Break</td><td>Break</td></tr>
+        <tr><td>10:00 – 11:30</td><td>English language arts</td><td>Deeni taleem</td></tr>
+        <tr><td>11:30 – 12:15</td><td>Lunch and namaz</td><td>Lunch and namaz</td></tr>
+        <tr><td>12:15 – 1:45</td><td>Mathematics</td><td>Project work</td></tr>
+        <tr><td>1:45 – 3:15</td><td>Science / social studies</td><td>Physical education</td></tr>
+        <tr><td>3:15 – 3:30</td><td>Dismissal</td><td>Dismissal</td></tr>
+      </tbody>
+    </table>
+    <p class="note">Replace these periods with your actual timetable before publishing.</p>
+  </div></section>
+</div>
+
+<!-- =================== SECONDARY =================== -->
+<div class="page" id="page-secondary">
+  <div class="page-head"><div class="wrap"><h1>Secondary Classes</h1><p>Grades 6 through 8 · 2026–2027</p></div></div>
+  <section><div class="wrap">
+    <table>
+      <caption>Weekly Schedule — Grades 6 to 8</caption>
+      <thead><tr><th>Time</th><th>Monday – Thursday</th><th>Friday</th></tr></thead>
+      <tbody>
+        <tr><td>8:00 – 8:15</td><td>Assembly and dua</td><td>Assembly and dua</td></tr>
+        <tr><td>8:15 – 10:00</td><td>Hifz and revision</td><td>Hifz — manzil</td></tr>
+        <tr><td>10:00 – 11:30</td><td>Mathematics / pre-algebra</td><td>Aqaid and fiqh</td></tr>
+        <tr><td>11:30 – 12:15</td><td>Lunch and namaz</td><td>Lunch and namaz</td></tr>
+        <tr><td>12:15 – 1:45</td><td>Literature and composition</td><td>Research project</td></tr>
+        <tr><td>1:45 – 3:15</td><td>Science lab</td><td>Physical education</td></tr>
+        <tr><td>3:15 – 3:30</td><td>Dismissal</td><td>Dismissal</td></tr>
+      </tbody>
+    </table>
+  </div></section>
+</div>
+
+<!-- =================== CALENDAR =================== -->
+<div class="page" id="page-calendar">
+  <div class="page-head"><div class="wrap"><h1>Yearly Calendar</h1><p>Key dates for 2026–2027</p></div></div>
+  <section><div class="wrap">
+    <table>
+      <thead><tr><th>Date</th><th>Event</th><th>School</th></tr></thead>
+      <tbody>
+        <tr><td>August 2026</td><td>First day of school</td><td>Open</td></tr>
+        <tr><td>September 2026</td><td>Parent orientation evening</td><td>Open</td></tr>
+        <tr><td>Muharram</td><td>Ashara Mubaraka</td><td>Closed</td></tr>
+        <tr><td>November 2026</td><td>Parent–teacher conferences</td><td>Half day</td></tr>
+        <tr><td>December 2026</td><td>Winter break</td><td>Closed</td></tr>
+        <tr><td>Rabi ul Awwal</td><td>Milad un Nabi (SAW)</td><td>Closed</td></tr>
+        <tr><td>March 2027</td><td>Open house</td><td>Open</td></tr>
+        <tr><td>Ramadan</td><td>Adjusted timings</td><td>Modified</td></tr>
+        <tr><td>June 2027</td><td>Last day and hifz majlis</td><td>Half day</td></tr>
+      </tbody>
+    </table>
+    <p class="note">Miqaat dates follow the Hijri calendar and are confirmed closer to the date.</p>
+  </div></section>
+</div>
+
+<!-- =================== LUNCH =================== -->
+<div class="page" id="page-lunch">
+  <div class="page-head"><div class="wrap"><h1>Monthly Lunch Menu</h1><p>Hot lunch served daily, included in tuition</p></div></div>
+  <section><div class="wrap">
+    <table>
+      <thead><tr><th>Day</th><th>Main</th><th>Sides</th></tr></thead>
+      <tbody>
+        <tr><td>Monday</td><td>Chicken and rice</td><td>Salad, fruit</td></tr>
+        <tr><td>Tuesday</td><td>Pasta bake</td><td>Garlic bread, vegetables</td></tr>
+        <tr><td>Wednesday</td><td>Kheema and roti</td><td>Yoghurt, fruit</td></tr>
+        <tr><td>Thursday</td><td>Sandwich bar</td><td>Soup, fruit</td></tr>
+        <tr><td>Friday</td><td>Biryani</td><td>Raita, salad</td></tr>
+      </tbody>
+    </table>
+    <p class="note">Swap this for your monthly menu, or link a PDF you upload each month.</p>
+  </div></section>
+</div>
+
+<!-- =================== FORMS =================== -->
+<div class="page" id="page-forms">
+  <div class="page-head"><div class="wrap"><h1>Forms</h1><p>Point each item to your own Google Form or PDF</p></div></div>
+  <section><div class="wrap">
+    <div class="cards">
+      <article class="card"><h3>Admission Application</h3><p>New and returning families, kindergarten through grade 8.</p><a class="more" href="#contact" data-link="contact">Open form »</a></article>
+      <article class="card"><h3>Student Leave Request</h3><p>Planned absences of a day or more, submitted in advance.</p><a class="more" href="#contact" data-link="contact">Open form »</a></article>
+      <article class="card"><h3>Immunization Requirements</h3><p>California CDPH requirements by grade level.</p><a class="more" href="#contact" data-link="contact">Open form »</a></article>
+      <article class="card"><h3>Emergency & Medical Release</h3><p>Contacts, allergies, and consent to treat.</p><a class="more" href="#contact" data-link="contact">Open form »</a></article>
+      <article class="card"><h3>Photo & Media Consent</h3><p>Permission to use classroom photographs.</p><a class="more" href="#contact" data-link="contact">Open form »</a></article>
+      <article class="card"><h3>Records Request</h3><p>Transfer of records to or from another school.</p><a class="more" href="#contact" data-link="contact">Open form »</a></article>
+    </div>
+  </div></section>
+</div>
+
+<!-- =================== ADMISSIONS =================== -->
+<div class="page" id="page-admissions">
+  <div class="page-head"><div class="wrap"><h1>Admissions</h1><p>Enrolling now for 2026–2027</p></div></div>
+  <section><div class="wrap" style="max-width:820px">
+    <h2 style="color:var(--maroon)">How to apply</h2>
+    <ol style="line-height:2.1">
+      <li>Book a campus visit and sit in on a class.</li>
+      <li>Submit the application with your child's most recent report card.</li>
+      <li>Bring your child in for a short placement assessment in reading, mathematics, and Quran.</li>
+      <li>Meet with the principal to review placement and ask questions.</li>
+      <li>Confirm enrolment and complete health and emergency forms.</li>
+    </ol>
+    <h2 style="color:var(--maroon);margin-top:40px">Tuition</h2>
+    <p>Tuition is set annually and billed monthly. Fee assistance is available for families of the jamaat — contact the office, and the conversation stays confidential.</p>
+    <p class="note">[Add your tuition table, sibling discount, and registration fee here.]</p>
+    <div class="btn-row" style="justify-content:flex-start"><a class="btn btn-gold" href="#contact" data-link="contact">Start an Application</a></div>
+  </div></section>
+</div>
+
+<!-- =================== FAQS =================== -->
+<div class="page" id="page-faqs">
+  <div class="page-head"><div class="wrap"><h1>FAQs</h1><p>Questions families ask most often</p></div></div>
+  <section><div class="wrap" style="max-width:820px">
+    <details open><summary>Which grades do you serve?</summary><p>Kindergarten through grade 8. Grades are added as our students progress — check with the office for the current year.</p></details>
+    <details><summary>Do students fall behind academically because of hifz?</summary><p>No. The academic programme follows California standards, and students transferring out place at or above grade level. Hifz occupies the morning block; academics get a full share of the day.</p></details>
+    <details><summary>Is the school accredited?</summary><p>[State your accreditation or private school affidavit status here. California private schools file an annual affidavit with the CDE — parents will ask about this.]</p></details>
+    <details><summary>Do you accept students who have not memorised any Quran?</summary><p>Yes. Students are placed at their current level, and beginners start with tajweed and short surahs.</p></details>
+    <details><summary>What are the school hours?</summary><p>8:00 a.m. to 3:30 p.m., Monday to Friday, with supervised care before and after school for an additional fee.</p></details>
+    <details><summary>Do you provide transport?</summary><p>[Answer for your campus — carpool coordination is often enough.]</p></details>
+    <details><summary>Is lunch provided?</summary><p>Yes, a hot lunch is served daily and included in tuition. The monthly menu is posted under Parent Resources.</p></details>
+    <details><summary>What is the class size?</summary><p>Classes are capped so no teacher has more than about twelve students at a time.</p></details>
+  </div></section>
+</div>
+
+<!-- =================== COMPETITIONS =================== -->
+<div class="page" id="page-competitions">
+  <div class="page-head"><div class="wrap"><h1>Academic Competitions</h1><p>Inside the school and against other academies</p></div></div>
+  <section><div class="wrap">
+    <div class="cards">
+      <article class="card"><h3>Lisan ud Dawat Fast Reading</h3><p>Fluency and comprehension for grades 3 to 8, judged on accuracy and expression.</p><p class="date">April 2026</p></article>
+      <article class="card"><h3>Brain-a-Thon</h3><p>A timed cross-subject knowledge challenge for grades 4 and 5, scored on teamwork as well as answers.</p><p class="date">February 2026</p></article>
+      <article class="card"><h3>Science Buddies</h3><p>Design-and-test engineering challenges where students change one variable at a time.</p><p class="date">January 2026</p></article>
+      <article class="card"><h3>Spelling Bee</h3><p>An elementary-wide bee with classroom rounds leading to a school final.</p><p class="date">January 2026</p></article>
+      <article class="card"><h3>Quran Recitation</h3><p>Tajweed and memorisation judged by invited qaris from the jamaat.</p><p class="date">Annual</p></article>
+      <article class="card"><h3>Math Olympiad</h3><p>Problem-solving rounds for grades 6 to 8, run against other academies.</p><p class="date">Annual</p></article>
+    </div>
+  </div></section>
+</div>
+
+<!-- =================== BLOG =================== -->
+<div class="page" id="page-blog">
+  <div class="page-head"><div class="wrap"><h1>RQA Blog</h1><p>Classroom stories, announcements, and results</p></div></div>
+  <section><div class="wrap">
+    <div class="cards">
+      <article class="card"><h3>The Journey to STEM</h3><p>How a weekly lab block grew into a full project-based science programme across the elementary grades.</p><p class="date">October 18, 2026</p></article>
+      <article class="card"><h3>Hifz completion majlis</h3><p>Students marked their milestones with a majlis attended by parents and members of the jamaat.</p><p class="date">June 6, 2026</p></article>
+      <article class="card"><h3>Open House 2026–2027</h3><p>Prospective families toured classrooms and heard current students describe their own school day.</p><p class="date">March 1, 2026</p></article>
+      <article class="card"><h3>Sugar cube rock weathering</h3><p>One concept taught two ways, so grade 3 and grade 5 each met it at the right depth.</p><p class="date">February 8, 2026</p></article>
+      <article class="card"><h3>Library field trip</h3><p>Our youngest classes visited the public library and left with their first library cards.</p><p class="date">November 14, 2025</p></article>
+      <article class="card"><h3>Astronomy day</h3><p>Telescopes on the lot after maghrib, with families invited to join their children.</p><p class="date">October 3, 2025</p></article>
+    </div>
+  </div></section>
+</div>
+
+<!-- =================== WHY RQA =================== -->
+<div class="page" id="page-why">
+  <div class="page-head"><div class="wrap"><h1>Why RQA?</h1><p>What families tell us about their children's year</p></div></div>
+  <section><div class="wrap">
+    <div class="cards">
+      <article class="card"><h3>A parent of two</h3><p>"[Replace with a real testimonial. Ask three current families for two sentences each — specific ones about a teacher or a change they saw at home carry far more weight than praise.]"</p><p class="date">Grade 2 and grade 5 parent</p></article>
+      <article class="card"><h3>A parent of a new student</h3><p>"[Testimonial placeholder.]"</p><p class="date">Kindergarten parent</p></article>
+      <article class="card"><h3>An alum's family</h3><p>"[Testimonial placeholder.]"</p><p class="date">Class of 2025</p></article>
+    </div>
+    <div class="feat" style="margin-top:50px">
+      <div class="item"><h3>Small classes</h3><p>About twelve students per teacher, so a child who needs another week on a sabaq gets it.</p></div>
+      <div class="item"><h3>One full day</h3><p>Hifz, deen, and academics in the same timetable — not squeezed into evenings and weekends.</p></div>
+      <div class="item"><h3>Known by name</h3><p>Every teacher knows every child well enough to notice a difficult week before it becomes a difficult year.</p></div>
+    </div>
+  </div></section>
+</div>
+
+<!-- =================== CONTACT =================== -->
+<div class="page" id="page-contact">
+  <div class="page-head"><div class="wrap"><h1>Contact Us</h1><p>We reply within two working days</p></div></div>
+  <section><div class="wrap two-col">
+    <div class="info">
+      <p>Visits run on weekday mornings while classes are in session. Bring your child — they will sit in on a lesson.</p>
+      <dl>
+        <dt>Campus</dt><dd>[Street address]<br>Orange County, CA [ZIP]</dd>
+        <dt>Office</dt><dd><a href="mailto:info@rqaoc.org">info@rqaoc.org</a></dd>
+        <dt>Phone</dt><dd><a href="tel:+10000000000">(000) 000-0000</a></dd>
+        <dt>Office hours</dt><dd>Monday – Friday, 8:00 a.m. – 4:00 p.m.</dd>
+        <dt>Careers</dt><dd><a href="mailto:hr@rqaoc.org">hr@rqaoc.org</a></dd>
+      </dl>
+    </div>
+    <form onsubmit="return handleSend(event)">
+      <label for="pname">Your name</label>
+      <input id="pname" name="name" required>
+      <label for="pemail">Email</label>
+      <input id="pemail" name="email" type="email" required>
+      <label for="preason">I am writing about</label>
+      <select id="preason" name="reason">
+        <option>Admission for 2026–2027</option>
+        <option>Booking a campus visit</option>
+        <option>Current student — general question</option>
+        <option>Employment</option>
+        <option>Something else</option>
+      </select>
+      <label for="pmsg">Message</label>
+      <textarea id="pmsg" name="message" required></textarea>
+      <div style="margin-top:20px"><button class="btn btn-navy" type="submit" style="border:0;cursor:pointer">Send Message</button></div>
+      <p class="note">This opens your email app. To collect submissions directly, swap it for a Google Form or Formspree endpoint.</p>
+    </form>
+  </div></section>
+</div>
+
+</main>
+
+<div class="footnav">
+  <div class="wrap">
+    <ul>
+      <li><a href="#home" data-link="home">Home</a></li>
+      <li><a href="#faqs" data-link="faqs">FAQs</a></li>
+      <li><a href="#blog" data-link="blog">RQA Blog</a></li>
+      <li><a href="#contact" data-link="contact">Contact Us</a></li>
+    </ul>
+  </div>
+</div>
+
+<footer>
+  <div class="wrap foot-grid">
+    <div><strong>Schedule A Visit</strong>[Street address]<br>Orange County, CA [ZIP]</div>
+    <div><strong>Interested in a Career</strong><a href="mailto:hr@rqaoc.org">hr@rqaoc.org</a></div>
+    <div><strong>© <span id="yr"></span> All Rights Reserved.</strong>RQA Orange County</div>
+  </div>
+</footer>
+
+<script>
+  var pages = ["home","elementary","secondary","calendar","lunch","forms","admissions","faqs","competitions","blog","why","contact"];
+
+  function show(id, push){
+    if(pages.indexOf(id) === -1){ id = "home"; }
+    document.querySelectorAll(".page").forEach(function(p){ p.classList.remove("active"); });
+    document.getElementById("page-" + id).classList.add("active");
+    document.querySelectorAll("nav a").forEach(function(a){ a.classList.toggle("active", a.dataset.link === id); });
+    if(push !== false && location.hash !== "#" + id){ history.pushState({}, "", "#" + id); }
+    window.scrollTo(0,0);
+    document.getElementById("mainnav").classList.remove("open");
+    document.querySelector(".hamburger").setAttribute("aria-expanded","false");
+    closeDrops();
+  }
+
+  function closeDrops(){
+    document.querySelectorAll("nav li.open").forEach(function(li){
+      li.classList.remove("open");
+      var t = li.querySelector(".drop-toggle");
+      if(t){ t.setAttribute("aria-expanded","false"); }
+    });
+  }
+
+  document.addEventListener("click", function(e){
+    var link = e.target.closest("[data-link]");
+    if(link){ e.preventDefault(); show(link.dataset.link); return; }
+
+    var toggle = e.target.closest(".drop-toggle");
+    if(toggle){
+      var li = toggle.parentElement, wasOpen = li.classList.contains("open");
+      closeDrops();
+      if(!wasOpen){ li.classList.add("open"); toggle.setAttribute("aria-expanded","true"); }
+      return;
+    }
+
+    var tab = e.target.closest(".tabrow button");
+    if(tab){
+      document.querySelectorAll(".tabrow button").forEach(function(b){ b.setAttribute("aria-selected","false"); });
+      tab.setAttribute("aria-selected","true");
+      document.querySelectorAll(".tabpanel").forEach(function(p){ p.classList.remove("on"); });
+      document.getElementById(tab.dataset.tab).classList.add("on");
+      return;
+    }
+
+    if(!e.target.closest("nav")){ closeDrops(); }
+  });
+
+  document.querySelector(".hamburger").addEventListener("click", function(){
+    var open = document.getElementById("mainnav").classList.toggle("open");
+    this.setAttribute("aria-expanded", open ? "true" : "false");
+  });
+
+  (function(){
+    var slides = document.querySelectorAll("#slider .slide"), i = 0;
+    function go(n){ slides[i].classList.remove("on"); i = (n + slides.length) % slides.length; slides[i].classList.add("on"); }
+    document.querySelector("#slider .next").addEventListener("click", function(){ go(i+1); });
+    document.querySelector("#slider .prev").addEventListener("click", function(){ go(i-1); });
+    setInterval(function(){ go(i+1); }, 6000);
+  })();
+
+  window.addEventListener("popstate", function(){ show((location.hash || "#home").slice(1), false); });
+
+  function handleSend(e){
+    e.preventDefault();
+    var f = e.target;
+    window.location.href = "mailto:info@rqaoc.org?subject="
+      + encodeURIComponent("RQA OC enquiry — " + f.reason.value)
+      + "&body=" + encodeURIComponent(f.message.value + "\n\n" + f.name.value + "\n" + f.email.value);
+    return false;
+  }
+
+  document.getElementById("yr").textContent = new Date().getFullYear();
+  show((location.hash || "#home").slice(1), false);
+</script>
+</body>
+</html>
