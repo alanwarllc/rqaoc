@@ -4,7 +4,7 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Rawdat Al-Quran Academy — Orange County</title>
-<meta name="description" content="Rawdat Al-Quran Academy Orange County — primary education with the Quran at its core, beside the masjid. Registration open for 2026–2027.">
+<meta name="description" content="Rawdat Al-Quran Academy Orange County — a preschool and kindergarten with the Quran at its core, beside the masjid. Registration open for 2026–2027.">
 <link rel="icon" href="favicon.png" type="image/png">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
@@ -39,24 +39,43 @@
   .sr-only{position:absolute;width:1px;height:1px;padding:0;margin:-1px;overflow:hidden;clip:rect(0 0 0 0);white-space:nowrap;border:0}
   .arabic{font-family:"Amiri",serif;direction:rtl}
 
-/* ---------- top bar ---------- */
-.topbar{background:#fff;font-size:17px;max-width:var(--maxw);margin:0 auto;padding:14px 24px 12px;
-        display:grid;grid-template-columns:repeat(3,1fr);align-items:center;gap:10px}
-.topbar div{margin:0;color:var(--body);display:flex;align-items:center;justify-content:center;line-height:1.6}
-.topbar .addr{font-size:14px}
-.topbar a{text-decoration:none;color:var(--body)}
-.topbar a:hover{color:var(--gold)}
-.topbar .ic{width:18px;height:18px;fill:var(--navy);margin-right:10px;flex:0 0 auto}
-
+  /* ---------- top bar ---------- */
+  .topbar{background:#fff;font-size:17px;max-width:var(--maxw);margin:0 auto;padding:14px 24px 12px;
+          display:flex;justify-content:space-between;align-items:center;gap:28px}
+  .topbar div{margin:0;color:var(--body);display:flex;align-items:center;line-height:1.6;white-space:nowrap}
+  .topbar .addr{font-size:14px}
+  .topbar a{text-decoration:none;color:var(--body)}
+  .topbar a:hover{color:var(--gold)}
+  .topbar .ic{width:18px;height:18px;fill:var(--navy);margin-right:10px;flex:0 0 auto}
+  @media(max-width:1040px){
+    .topbar{font-size:14px;gap:16px;padding-left:14px;padding-right:14px}
+    .topbar .addr{font-size:12.5px}
+    .topbar .ic{width:15px;height:15px;margin-right:7px}
+  }
+  @media(max-width:860px){
+    .topbar{font-size:12.5px;gap:10px;padding-left:10px;padding-right:10px}
+    .topbar .addr{font-size:11px}
+    .topbar .ic{width:13px;height:13px;margin-right:5px}
+  }
+  @media(max-width:660px){
+    .topbar{font-size:11px;gap:8px}
+    .topbar .addr{font-size:10px}
+    .topbar .ic{width:11px;height:11px;margin-right:4px}
+  }
+  @media(max-width:560px){
+    .topbar{flex-direction:column;align-items:center;gap:6px;font-size:14px}
+    .topbar div{white-space:normal;text-align:center}
+    .topbar .addr{font-size:13px}
+  }
 
   /* ---------- nav ---------- */
   header{position:sticky;top:0;z-index:70;background:#fff;border-top:1px solid var(--line);border-bottom:1px solid var(--line)}
-nav ul{list-style:none;display:flex;flex-wrap:wrap;justify-content:center;align-items:center;gap:4px;margin:0;padding:14px 0}
-nav li{position:relative;display:flex}
-nav a,nav .drop-toggle{
-  display:block;padding:8px 16px;font-size:15px;font-weight:500;color:var(--navy);line-height:1.6;
-  text-decoration:none;background:none;border:0;font-family:inherit;cursor:pointer;
-}
+  nav ul{list-style:none;display:flex;flex-wrap:wrap;justify-content:center;align-items:center;gap:4px;margin:0;padding:14px 0}
+  nav li{position:relative;display:flex}
+  nav a,nav .drop-toggle{
+    display:block;padding:8px 16px;font-size:15px;font-weight:500;color:var(--navy);line-height:1.6;
+    text-decoration:none;background:none;border:0;font-family:inherit;cursor:pointer;
+  }
   nav a:hover,nav .drop-toggle:hover{color:var(--gold)}
   nav a.active{color:var(--gold)}
   .caret{font-size:10px;margin-left:5px}
@@ -188,9 +207,18 @@ nav a,nav .drop-toggle{
 <body>
 
 <div class="topbar">
-  <div><span class="ic">✉</span><a href="mailto:info@rqaoc.org">info@rqaoc.org</a></div>
-  <div><span class="ic">✆</span><a href="tel:+10000000000">(832) 795-9103</a></div>
-  <div><span class="ic">◉</span>Jamali Masjid Complex, 1027 E Philadelphia Unit A, Ontario, CA</div>
+  <div>
+    <svg class="ic" viewBox="0 0 512 512" aria-hidden="true"><path d="M48 64h416c17.7 0 32 14.3 32 32v22l-240 150L16 118V96c0-17.7 14.3-32 32-32zM16 176l221 138c11.6 7.3 26.4 7.3 38 0l221-138v240c0 17.7-14.3 32-32 32H48c-17.7 0-32-14.3-32-32V176z"/></svg>
+    <a href="mailto:info@rqaoc.org">info@rqaoc.org</a>
+  </div>
+  <div>
+    <svg class="ic" viewBox="0 0 512 512" aria-hidden="true"><path d="M164 32.7 68 54.9c-19 4.4-33 21.4-33 41.3C35 328.8 203.2 480 400 480c19.9 0 36.9-14 41.3-33l22.2-96c4.4-19-5.3-38.5-23.1-46.1l-104-44.6c-16-6.9-34.7-2.2-45.6 11.4l-40.6 49.6c-66.9-31.6-121-85.7-152.6-152.6l49.6-40.6c13.6-10.9 18.3-29.6 11.4-45.6L210 55.8C202.4 38 182.9 28.3 164 32.7z"/></svg>
+    <a href="tel:+18327959103">(832) 795-9103</a>
+  </div>
+  <div class="addr">
+    <svg class="ic" viewBox="0 0 384 512" aria-hidden="true"><path d="M192 0C86 0 0 86 0 192c0 87 28.4 112.5 160 302.6 15.9 23.2 48.1 23.2 64 0C355.6 304.5 384 279 384 192 384 86 298 0 192 0zm0 272a80 80 0 1 1 0-160 80 80 0 0 1 0 160z"/></svg>
+    Jamali Masjid Complex, 1027 E Philadelphia Unit A, Ontario, CA
+  </div>
 </div>
 
 <header>
@@ -232,7 +260,7 @@ nav a,nav .drop-toggle{
     <div class="wrap">
       <img class="hero-logo" src="rqa-oc-logo.svg" alt="Rawdat Al-Quran Academy — Orange County">
       <h1 class="sr-only">Rawdat Al-Quran Academy — Orange County</h1>
-      <p class="tagline">Primary education with the Quran at its core</p>
+      <p class="tagline">A preschool and kindergarten with the Quran at its core</p>
       <p class="sublocale">Orange County, California · 2026–2027</p>
       <div class="btn-row">
         <a class="btn btn-gold" href="#register" data-link="register">Register Now</a>
@@ -484,7 +512,7 @@ nav a,nav .drop-toggle{
     <details><summary>What are the hours?</summary><p>Preschool runs 8:30 a.m. to 1:30 p.m. and kindergarten to 2:30 p.m., Monday through Friday. Extended care runs until 4:30 p.m. for either program.</p></details>
     <details><summary>How much is tuition?</summary><p>Monthly tuition ranges from $853 to $1,153 depending on program and hours, with a 10% discount for each additional child. The full table is on the Times &amp; Tuition page.</p></details>
     <details><summary>Does my child need to be toilet trained?</summary><p>[Answer for your classroom — parents of three-year-olds will ask this first.]</p></details>
-    <details><summary>Where is the school?</summary><p>In the madrasa building at the masjid complex. [Add the address and parking or drop-off instructions.]</p></details>
+    <details><summary>Where is the school?</summary><p>In the madrasa building at Jamali Masjid Complex, 1027 E Philadelphia Unit A, Ontario, CA. [Add parking and drop-off instructions.]</p></details>
     <details><summary>Is lunch provided, or do children bring their own?</summary><p>[Answer for your program, and note any nut or allergy rules.]</p></details>
     <details><summary>What is the Montessori part of the day?</summary><p>Children work with hands-on materials at their own pace during a dedicated work period, with the teacher guiding rather than leading from the front.</p></details>
     <details><summary>When does the year start?</summary><p>Fall semester begins Monday, 5 Rabiul Awwal / 17 August 2026.</p></details>
@@ -498,9 +526,9 @@ nav a,nav .drop-toggle{
     <div class="info">
       <p>Visits are welcome while classes are in session. Bring your child — they will sit in on part of the morning.</p>
       <dl>
-        <dt>Campus</dt><dd>[Masjid complex name], madrasa building<br>[Street address]<br>Orange County, CA [ZIP]</dd>
+        <dt>Campus</dt><dd>Jamali Masjid Complex, madrasa building<br>1027 E Philadelphia Unit A<br>Ontario, CA</dd>
         <dt>Office</dt><dd><a href="mailto:info@rqaoc.org">info@rqaoc.org</a></dd>
-        <dt>Phone</dt><dd><a href="tel:+10000000000">(000) 000-0000</a></dd>
+        <dt>Phone</dt><dd><a href="tel:+18327959103">(832) 795-9103</a></dd>
         <dt>Office hours</dt><dd>Monday – Friday, 8:30 a.m. – 4:30 p.m.</dd>
         <dt>Careers</dt><dd><a href="mailto:hr@rqaoc.org">hr@rqaoc.org</a></dd>
       </dl>
@@ -542,7 +570,7 @@ nav a,nav .drop-toggle{
 
 <footer>
   <div class="wrap foot-grid">
-    <div><strong>Schedule A Visit</strong>[Masjid complex name]<br>Orange County, CA [ZIP]</div>
+    <div><strong>Schedule A Visit</strong>Jamali Masjid Complex<br>1027 E Philadelphia Unit A<br>Ontario, CA</div>
     <div><strong>Interested in a Career</strong><a href="mailto:hr@rqaoc.org">hr@rqaoc.org</a></div>
     <div><strong>© <span id="yr"></span> All Rights Reserved.</strong>RQA Orange County</div>
   </div>
