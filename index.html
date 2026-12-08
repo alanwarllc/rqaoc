@@ -40,16 +40,14 @@
   .arabic{font-family:"Amiri",serif;direction:rtl}
 
 /* ---------- top bar ---------- */
-.topbar{background:#fff;font-size:14px;max-width:var(--maxw);margin:0 auto;padding:14px 24px 12px;
+.topbar{background:#fff;font-size:17px;max-width:var(--maxw);margin:0 auto;padding:14px 24px 12px;
         display:grid;grid-template-columns:repeat(3,1fr);align-items:center;gap:10px}
-.topbar div{margin:0;color:var(--body);display:flex;align-items:center;justify-content:center;line-height:1.4}
-.topbar a{text-decoration:none}
+.topbar div{margin:0;color:var(--body);display:flex;align-items:center;justify-content:center;line-height:1.6}
+.topbar .addr{font-size:14px}
+.topbar a{text-decoration:none;color:var(--body)}
 .topbar a:hover{color:var(--gold)}
-.topbar .ic{color:var(--navy);margin-right:7px;flex:0 0 auto}
-@media(max-width:860px){
-  .topbar{grid-template-columns:1fr;gap:6px}
-}
-}
+.topbar .ic{width:18px;height:18px;fill:var(--navy);margin-right:10px;flex:0 0 auto}
+
 
   /* ---------- nav ---------- */
   header{position:sticky;top:0;z-index:70;background:#fff;border-top:1px solid var(--line);border-bottom:1px solid var(--line)}
