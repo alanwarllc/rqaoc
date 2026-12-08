@@ -1,0 +1,629 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Rawdat Al-Quran Academy — Orange County</title>
+<meta name="description" content="Rawdat Al-Quran Academy Orange County — a preschool and kindergarten with the Quran at its core, beside the masjid. Registration open for 2026–2027.">
+<link rel="icon" href="favicon.png" type="image/png">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Playfair+Display:ital,wght@0,400;0,500;0,600;0,700;1,400;1,600&family=Montserrat:wght@300;400;500;600;700&family=Amiri:wght@400;700&display=swap" rel="stylesheet">
+<style>
+  :root{
+    --navy:#00275D;
+    --gold:#DDA900;
+    --maroon:#7A1F2B;
+    --mist:#F3F6F9;
+    --slate:#828EA5;
+    --body:#26364A;
+    --line:#E2E8F0;
+    --maxw:1140px;
+  }
+  *{box-sizing:border-box}
+  body{
+    margin:0;background:#fff;color:var(--body);
+    font-family:"Montserrat",sans-serif;font-size:16px;line-height:1.75;font-weight:400;
+    -webkit-font-smoothing:antialiased;
+  }
+  h1,h2,h3,h4{font-family:"Playfair Display",serif;font-weight:600;color:var(--navy);line-height:1.25;margin:0 0 .5em}
+  h1{font-size:48px}
+  h2{font-size:36px}
+  h3{font-size:21px;color:var(--maroon)}
+  p{margin:0 0 1.2em}
+  a{color:var(--navy)}
+  img{max-width:100%;display:block}
+  .wrap{max-width:var(--maxw);margin:0 auto;padding:0 24px}
+  .narrow{max-width:820px}
+  a:focus-visible,button:focus-visible,summary:focus-visible,input:focus-visible,select:focus-visible,textarea:focus-visible{outline:2px solid var(--gold);outline-offset:3px}
+  .sr-only{position:absolute;width:1px;height:1px;padding:0;margin:-1px;overflow:hidden;clip:rect(0 0 0 0);white-space:nowrap;border:0}
+  .arabic{font-family:"Amiri",serif;direction:rtl}
+
+  /* ---------- top bar ---------- */
+  .topbar{background:#fff;text-align:center;padding:16px 0 10px;font-size:14px}
+  .topbar div{margin:5px 0;color:var(--body)}
+  .topbar a{text-decoration:none}
+  .topbar a:hover{color:var(--gold)}
+  .topbar .ic{color:var(--navy);margin-right:7px}
+
+  /* ---------- nav ---------- */
+  header{position:sticky;top:0;z-index:70;background:#fff;border-top:1px solid var(--line);border-bottom:1px solid var(--line)}
+  nav ul{list-style:none;display:flex;flex-wrap:wrap;justify-content:center;gap:4px;margin:0;padding:14px 0}
+  nav li{position:relative}
+  nav a,nav .drop-toggle{
+    display:block;padding:8px 16px;font-size:15px;font-weight:500;color:var(--navy);
+    text-decoration:none;background:none;border:0;font-family:inherit;cursor:pointer;
+  }
+  nav a:hover,nav .drop-toggle:hover{color:var(--gold)}
+  nav a.active{color:var(--gold)}
+  .caret{font-size:10px;margin-left:5px}
+  .drop{position:absolute;left:0;top:100%;min-width:235px;background:#fff;border:1px solid var(--line);
+        box-shadow:0 10px 26px rgba(0,39,93,.12);padding:6px 0;display:none;text-align:left}
+  li.open>.drop{display:block}
+  .drop a{padding:9px 18px;font-weight:400;font-size:14px}
+  .hamburger{display:none;margin:12px auto;background:#fff;border:1px solid var(--line);
+             padding:9px 16px;font-family:inherit;font-size:14px;color:var(--navy);cursor:pointer;border-radius:4px}
+
+  /* ---------- hero ---------- */
+  .hero{background:var(--mist);text-align:center;padding:52px 0 60px}
+  .hero-logo{width:230px;margin:0 auto 24px}
+  .hero .tagline{font-family:"Playfair Display",serif;font-style:italic;font-weight:600;color:var(--maroon);font-size:22px;margin:0}
+  .hero .sublocale{font-size:13px;letter-spacing:.22em;text-transform:uppercase;color:var(--slate);margin:16px 0 0;font-weight:600}
+
+  /* ---------- sections ---------- */
+  section{padding:62px 0}
+  .mist{background:var(--mist)}
+  .center{text-align:center}
+  .center h2{margin-bottom:34px}
+  .page-head{background:var(--mist);text-align:center;padding:52px 0}
+  .page-head h1{margin-bottom:.15em}
+  .page-head p{margin:0;color:var(--slate);font-size:15px}
+
+  /* ---------- tabs ---------- */
+  .tabrow{display:flex;justify-content:center;gap:16px;flex-wrap:wrap;margin-bottom:34px}
+  .tabrow button{font-family:inherit;font-size:15px;font-weight:600;color:#fff;background:var(--navy);
+                 border:0;border-radius:0 0 8px 8px;padding:14px 30px;cursor:pointer}
+  .tabrow button[aria-selected="true"]{background:var(--gold)}
+  .tabpanel{display:none}
+  .tabpanel.on{display:block}
+
+  .cards{display:grid;grid-template-columns:repeat(3,1fr);gap:26px}
+  .card{background:#fff;border:1px solid var(--line);box-shadow:0 2px 10px rgba(0,0,0,.05);padding:26px 24px;display:flex;flex-direction:column;text-align:left}
+  .card h3{margin-bottom:8px}
+  .card p{font-size:15px;margin-bottom:16px}
+  .card .date{font-size:13px;color:var(--slate);border-top:1px solid var(--line);padding-top:12px;margin:auto 0 0}
+  .card .more{font-size:14px;font-weight:600;color:var(--navy);text-decoration:none;margin-bottom:14px}
+  .card .more:hover{color:var(--gold)}
+
+  /* ---------- two column ---------- */
+  .two-col{display:grid;grid-template-columns:1fr 1fr;gap:50px;align-items:start}
+  .two-col h2{color:var(--maroon)}
+  .two-col strong{color:var(--navy)}
+  .slider{position:relative;border-radius:12px;overflow:hidden;box-shadow:0 6px 20px rgba(0,39,93,.14);aspect-ratio:512/400;background:var(--navy)}
+  .slide{position:absolute;inset:0;display:none;align-items:center;justify-content:center;color:#fff;
+         font-size:14px;text-align:center;padding:20px;background:linear-gradient(140deg,#0b3a7a,#00275D)}
+  .slide.on{display:flex}
+  .slide img{width:100%;height:100%;object-fit:cover}
+  .slider .arrow{position:absolute;top:50%;transform:translateY(-50%);background:rgba(255,255,255,.75);
+                 border:0;width:34px;height:52px;cursor:pointer;color:var(--navy);font-size:20px;line-height:1}
+  .slider .prev{left:0}.slider .next{right:0}
+
+  /* ---------- buttons ---------- */
+  .btn{display:inline-block;padding:14px 30px;font-size:15px;font-weight:600;text-decoration:none;border-radius:4px}
+  .btn-gold{background:var(--gold);color:#fff}
+  .btn-gold:hover{background:#c69700}
+  .btn-navy{background:var(--navy);color:#fff}
+  .btn-navy:hover{background:#013b85}
+  .btn-row{display:flex;gap:14px;justify-content:center;flex-wrap:wrap;margin-top:28px}
+
+  /* ---------- pillars ---------- */
+  .feat{display:grid;grid-template-columns:repeat(3,1fr);gap:30px;text-align:center}
+  .feat .item{padding:34px 26px;background:#fff;border-top:4px solid var(--gold);box-shadow:0 2px 12px rgba(0,0,0,.06)}
+  .feat h3{color:var(--navy);font-size:22px}
+  .feat p{font-size:15px;margin:0}
+
+  /* ---------- ribbon ---------- */
+  .ribbon{background:var(--navy);color:#fff;text-align:center;padding:46px 0}
+  .ribbon h2{color:#fff;margin-bottom:.3em}
+  .ribbon p{color:#C9D6E8;max-width:56ch;margin:0 auto}
+
+  /* ---------- tables ---------- */
+  table{width:100%;border-collapse:collapse;background:#fff;font-size:15px;margin-bottom:26px}
+  caption{text-align:left;font-family:"Playfair Display",serif;font-size:22px;color:var(--maroon);padding-bottom:12px;font-weight:600}
+  th,td{padding:12px 15px;border:1px solid var(--line);text-align:left}
+  thead th{background:var(--navy);color:#fff;font-weight:600;font-size:14px}
+  tbody tr:nth-child(even){background:var(--mist)}
+  td.price{font-weight:600;color:var(--navy);white-space:nowrap}
+
+  /* ---------- faq ---------- */
+  details{border-bottom:1px solid var(--line);padding:16px 0}
+  summary{cursor:pointer;font-family:"Playfair Display",serif;font-weight:600;font-size:20px;color:var(--maroon);
+          list-style:none;display:flex;gap:14px}
+  summary::-webkit-details-marker{display:none}
+  summary::before{content:"+";color:var(--gold);font-family:"Montserrat",sans-serif;font-weight:700}
+  details[open] summary::before{content:"–"}
+  details p{margin:12px 0 0 26px;font-size:15px}
+
+  /* ---------- contact ---------- */
+  .info dt{font-weight:700;font-size:13px;letter-spacing:.08em;text-transform:uppercase;color:var(--slate);margin-top:22px}
+  .info dd{margin:4px 0 0;font-size:16px;color:var(--body)}
+  label{display:block;font-size:14px;font-weight:600;color:var(--navy);margin:16px 0 6px}
+  input,select,textarea{width:100%;padding:12px 14px;border:1px solid var(--line);font-family:inherit;font-size:15px;background:#fff}
+  textarea{min-height:140px;resize:vertical}
+  .note{font-size:13px;color:var(--slate);margin-top:14px}
+
+  /* ---------- footer ---------- */
+  .footnav{background:#fff;border-top:1px solid var(--line);padding:18px 0}
+  .footnav ul{list-style:none;display:flex;justify-content:center;gap:28px;margin:0;padding:0;flex-wrap:wrap}
+  .footnav a{font-size:14px;color:var(--navy);text-decoration:none;font-weight:500}
+  .footnav a:hover{color:var(--gold)}
+  footer{background:var(--slate);color:#fff;padding:44px 0;text-align:center;font-size:14px}
+  .foot-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:30px}
+  footer strong{display:block;margin-bottom:8px;font-weight:600}
+  footer a{color:#fff;text-decoration:none}
+  footer a:hover{color:#FFE9A3}
+
+  .page{display:none}
+  .page.active{display:block}
+
+  @media(max-width:900px){
+    .hero-logo{width:180px}
+    h1{font-size:32px}h2{font-size:27px}
+    .cards,.feat,.two-col,.foot-grid{grid-template-columns:1fr}
+    .hamburger{display:block}
+    nav{display:none}
+    nav.open{display:block}
+    nav ul{flex-direction:column;align-items:stretch;padding:0 0 14px}
+    nav a,nav .drop-toggle{text-align:left;width:100%}
+    .drop{position:static;border:0;box-shadow:none;padding-left:16px}
+    .tabrow button{flex:1 1 100%}
+    table{font-size:14px}
+    th,td{padding:10px}
+  }
+</style>
+</head>
+<body>
+
+<div class="topbar">
+  <div><span class="ic">✉</span><a href="mailto:info@rqaoc.org">info@rqaoc.org</a></div>
+  <div><span class="ic">✆</span><a href="tel:+10000000000">(000) 000-0000</a></div>
+  <div><span class="ic">◉</span>[Masjid complex name], [street address], Orange County, CA</div>
+</div>
+
+<header>
+  <div class="wrap">
+    <button class="hamburger" aria-expanded="false" aria-controls="mainnav">☰ Menu</button>
+    <nav id="mainnav" aria-label="Main">
+      <ul>
+        <li><a href="#home" data-link="home">Home</a></li>
+        <li><a href="#about" data-link="about">Our Purpose</a></li>
+        <li>
+          <button class="drop-toggle" aria-expanded="false">Parent Resources <span class="caret">▾</span></button>
+          <div class="drop">
+            <a href="#programs" data-link="programs">Times &amp; Tuition</a>
+            <a href="#day" data-link="day">A Day at RQA</a>
+            <a href="#calendar" data-link="calendar">Calendar</a>
+          </div>
+        </li>
+        <li>
+          <button class="drop-toggle" aria-expanded="false">Forms <span class="caret">▾</span></button>
+          <div class="drop">
+            <a href="#register" data-link="register">Registration</a>
+            <a href="#register" data-link="register">Immunization Requirements</a>
+            <a href="#register" data-link="register">Emergency &amp; Medical Release</a>
+          </div>
+        </li>
+        <li><a href="#faqs" data-link="faqs">FAQs</a></li>
+        <li><a href="#contact" data-link="contact">Contact Us</a></li>
+      </ul>
+    </nav>
+  </div>
+</header>
+
+<main>
+
+<!-- =================== HOME =================== -->
+<div class="page active" id="page-home">
+
+  <div class="hero">
+    <div class="wrap">
+      <img class="hero-logo" src="rqa-oc-logo.svg" alt="Rawdat Al-Quran Academy — Orange County">
+      <h1 class="sr-only">Rawdat Al-Quran Academy — Orange County</h1>
+      <p class="tagline">A preschool and kindergarten with the Quran at its core</p>
+      <p class="sublocale">Orange County, California · 2026–2027</p>
+      <div class="btn-row">
+        <a class="btn btn-gold" href="#register" data-link="register">Register Now</a>
+        <a class="btn btn-navy" href="#programs" data-link="programs">Times &amp; Tuition</a>
+      </div>
+    </div>
+  </div>
+
+  <section class="center">
+    <div class="wrap">
+      <h2>What's New</h2>
+      <div class="tabrow" role="tablist">
+        <button role="tab" aria-selected="true" data-tab="t1">Registration Open</button>
+        <button role="tab" aria-selected="false" data-tab="t2">Our Programs</button>
+        <button role="tab" aria-selected="false" data-tab="t3">Calendar</button>
+      </div>
+
+      <div class="tabpanel on" id="t1">
+        <div class="cards">
+          <article class="card">
+            <h3>Registration is open</h3>
+            <p>Enrolment for the 2026–2027 year is open for preschool and kindergarten. Places are limited, and we take families in the order applications arrive.</p>
+            <a class="more" href="#register" data-link="register">Read More »</a>
+            <p class="date">Enrolling now</p>
+          </article>
+          <article class="card">
+            <h3>Who can enrol</h3>
+            <p>Preschool is for children aged 3 and 4. Kindergarten is for children who are 5 as of September 1, 2026.</p>
+            <a class="more" href="#programs" data-link="programs">Read More »</a>
+            <p class="date">Ages 3 to 5</p>
+          </article>
+          <article class="card">
+            <h3>Fall semester begins</h3>
+            <p>Classes begin in the madrasa building beside the masjid, Monday through Friday from 8:30 a.m.</p>
+            <a class="more" href="#calendar" data-link="calendar">Read More »</a>
+            <p class="date">Monday, 17 August 2026</p>
+          </article>
+        </div>
+      </div>
+
+      <div class="tabpanel" id="t2">
+        <div class="cards">
+          <article class="card">
+            <h3>Preschool — ages 3 &amp; 4</h3>
+            <p>A standard day runs 8:30 a.m. to 1:30 p.m., with extended care available until 4:30 p.m.</p>
+            <a class="more" href="#programs" data-link="programs">See tuition »</a>
+            <p class="date">Monday – Friday</p>
+          </article>
+          <article class="card">
+            <h3>Kindergarten — age 5</h3>
+            <p>A standard day runs 8:30 a.m. to 2:30 p.m., with extended care available until 4:30 p.m.</p>
+            <a class="more" href="#programs" data-link="programs">See tuition »</a>
+            <p class="date">Monday – Friday</p>
+          </article>
+          <article class="card">
+            <h3>Sibling discount</h3>
+            <p>Families enrolling more than one child receive a 10% discount on each additional child.</p>
+            <a class="more" href="#programs" data-link="programs">See tuition »</a>
+            <p class="date">All programs</p>
+          </article>
+        </div>
+      </div>
+
+      <div class="tabpanel" id="t3">
+        <div class="cards">
+          <article class="card">
+            <h3>Fall semester begins</h3>
+            <p>The first day of the 2026–2027 year, in the madrasa building at the masjid complex.</p>
+            <p class="date">Monday, 5 Rabiul Awwal · 17 August 2026</p>
+          </article>
+          <article class="card">
+            <h3>Parent orientation</h3>
+            <p>An evening for new families to meet the teachers and walk through the daily routine.</p>
+            <p class="date">[Add date]</p>
+          </article>
+          <article class="card">
+            <h3>Miqaat closures</h3>
+            <p>School follows the jamaat calendar for Ashara Mubaraka, Milad un Nabi (SAW), and other miqaats.</p>
+            <p class="date">Confirmed closer to each date</p>
+          </article>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <section class="mist">
+    <div class="wrap two-col">
+      <div>
+        <h2>About Us</h2>
+        <p>Our name means <strong>the garden of the Quran</strong>, and that is what we are trying to grow. At <strong>Rawdat Al-Quran Academy Orange County</strong>, children spend their earliest school years beside the masjid, with recitation, love of the Book, and adab at the centre of every day.</p>
+        <p>We pair that with <strong>Montessori and early-childhood methods</strong> suited to children aged 3 to 5 — structure and play in the right measure, in a classroom where every child is known and cared for. Our hope is that they leave us ready to succeed in school and in iman, excelling in both <strong>deen and dunya</strong>.</p>
+        <div class="btn-row" style="justify-content:flex-start;margin-top:8px">
+          <a class="btn btn-navy" href="#about" data-link="about">Our Purpose</a>
+        </div>
+      </div>
+      <div class="slider" id="slider">
+        <div class="slide">Photo 1 — classroom<br>(replace with your own image)</div>
+        <div class="slide">Photo 2 — Quran circle</div>
+        <div class="slide">Photo 3 — Montessori work</div>
+        <div class="slide">Photo 4 — outdoor play</div>
+      </div>
+    </div>
+  </section>
+
+  <section class="center">
+    <div class="wrap">
+      <h2>What We Stand On</h2>
+      <div class="feat">
+        <div class="item">
+          <h3>Quran first</h3>
+          <p>Daily Quran learning sits at the centre of the timetable, not at the edge of it. Children grow up reciting, listening, and loving the Book.</p>
+        </div>
+        <div class="item">
+          <h3>Young learners</h3>
+          <p>Montessori and early-childhood methods built for ages 3 to 5 — hands-on materials, purposeful play, and routines a small child can rely on.</p>
+        </div>
+        <div class="item">
+          <h3>Beside the masjid</h3>
+          <p>A supportive community within the masjid complex, so a child's school, their deen, and their jamaat are all in one place.</p>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <div class="ribbon">
+    <div class="wrap">
+      <h2>Registration is open for 2026–2027</h2>
+      <p>Preschool for ages 3 and 4, kindergarten for age 5. Places are limited.</p>
+      <div class="btn-row"><a class="btn btn-gold" href="#register" data-link="register">Register Now</a></div>
+    </div>
+  </div>
+</div>
+
+<!-- =================== ABOUT =================== -->
+<div class="page" id="page-about">
+  <div class="page-head"><div class="wrap"><h1>Our Purpose</h1><p>With the Raza and Dua Mubarak of Aqa Moula TUS</p></div></div>
+  <section><div class="wrap narrow">
+    <p class="arabic" style="font-size:26px;color:var(--maroon);text-align:center;margin-bottom:34px">رَوْضَةُ القُرْآن</p>
+
+    <h2 style="color:var(--maroon)">Hidayat</h2>
+    <p>With the Raza and Dua Mubarak of Aqa Moula Syedna Aali Qadar Mufaddal Saifuddin (TUS), we welcome children to Rawdat Al-Quran Academy Orange County for the 2026–2027 school year.</p>
+
+    <h2 style="color:var(--maroon);margin-top:40px">Quran first</h2>
+    <p>The academy is named for the garden of the Quran. Recitation, a love of the Book, and adab are central to the day — not a subject slotted in beside the others, but the ground everything else grows from. Children hear the Quran daily, learn to shape its sounds correctly from the start, and come to associate it with warmth rather than obligation.</p>
+
+    <h2 style="color:var(--maroon);margin-top:40px">Young learners</h2>
+    <p>Preschool and Montessori-based methods serve children aged 3 to 5 with the right balance of structure, play, and care. At this age a child learns through their hands and through repetition, so our classrooms are built around materials they can handle themselves and a rhythm they can predict.</p>
+
+    <h2 style="color:var(--maroon);margin-top:40px">Deen and dunya</h2>
+    <p>Our hope is that children leave us ready to succeed in school and in iman — excelling in both. A child who can read, count, and sit with a task, and who also knows their duas and carries themselves with adab, is prepared for whatever school comes next.</p>
+
+    <div class="btn-row" style="justify-content:flex-start;margin-top:36px">
+      <a class="btn btn-gold" href="#register" data-link="register">Register Now</a>
+      <a class="btn btn-navy" href="#programs" data-link="programs">Times &amp; Tuition</a>
+    </div>
+  </div></section>
+</div>
+
+<!-- =================== PROGRAMS =================== -->
+<div class="page" id="page-programs">
+  <div class="page-head"><div class="wrap"><h1>Times &amp; Tuition</h1><p>Programs for the 2026–2027 school year</p></div></div>
+  <section><div class="wrap">
+    <p class="narrow"><strong>Eligibility.</strong> Preschool is for children aged 3 and 4. Kindergarten is for children aged 5 as of September 1, 2026. Classes run Monday through Friday in the madrasa building.</p>
+
+    <table style="margin-top:30px">
+      <caption>Programs, hours and monthly tuition</caption>
+      <thead><tr><th>Program</th><th>Ages</th><th>Hours</th><th>Monthly tuition</th></tr></thead>
+      <tbody>
+        <tr><td>Preschool — Standard Day</td><td>3 &amp; 4</td><td>8:30 a.m. – 1:30 p.m.</td><td class="price">$853</td></tr>
+        <tr><td>Preschool — Extended Care</td><td>3 &amp; 4</td><td>8:30 a.m. – 4:30 p.m.</td><td class="price">$1,153</td></tr>
+        <tr><td>Kindergarten — Standard Day</td><td>5</td><td>8:30 a.m. – 2:30 p.m.</td><td class="price">$953</td></tr>
+        <tr><td>Kindergarten — Extended Care</td><td>5</td><td>8:30 a.m. – 4:30 p.m.</td><td class="price">$1,153</td></tr>
+      </tbody>
+    </table>
+
+    <p><strong>Sibling discount.</strong> A 10% discount applies to each additional child a family enrols.</p>
+    <p class="note">These figures carry over from the Los Angeles academy — confirm the Orange County rates before publishing.</p>
+
+    <div class="btn-row" style="justify-content:flex-start"><a class="btn btn-gold" href="#register" data-link="register">Register Now</a></div>
+  </div></section>
+</div>
+
+<!-- =================== A DAY AT RQA =================== -->
+<div class="page" id="page-day">
+  <div class="page-head"><div class="wrap"><h1>A Day at RQA</h1><p>The shape of a morning, ages 3 to 5</p></div></div>
+  <section><div class="wrap">
+    <table>
+      <caption>Daily rhythm</caption>
+      <thead><tr><th>Time</th><th>Preschool</th><th>Kindergarten</th></tr></thead>
+      <tbody>
+        <tr><td>8:30</td><td>Arrival and dua</td><td>Arrival and dua</td></tr>
+        <tr><td>8:45</td><td>Quran circle — listening and recitation</td><td>Quran — recitation and tajweed</td></tr>
+        <tr><td>9:30</td><td>Montessori work period</td><td>Montessori work period</td></tr>
+        <tr><td>10:45</td><td>Snack and outdoor play</td><td>Snack and outdoor play</td></tr>
+        <tr><td>11:15</td><td>Language and early numeracy</td><td>Reading, writing and numeracy</td></tr>
+        <tr><td>12:00</td><td>Lunch and namaz</td><td>Lunch and namaz</td></tr>
+        <tr><td>12:45</td><td>Story, duas and rest</td><td>Deeni taleem and duas</td></tr>
+        <tr><td>1:30 / 2:30</td><td>Standard day ends</td><td>Standard day ends</td></tr>
+        <tr><td>Until 4:30</td><td>Extended care</td><td>Extended care</td></tr>
+      </tbody>
+    </table>
+    <p class="note">A sample rhythm — adjust it to your own classroom before publishing.</p>
+  </div></section>
+</div>
+
+<!-- =================== CALENDAR =================== -->
+<div class="page" id="page-calendar">
+  <div class="page-head"><div class="wrap"><h1>Calendar</h1><p>2026–2027</p></div></div>
+  <section><div class="wrap">
+    <p class="narrow">Fall semester begins <strong>Monday, 5 Rabiul Awwal / 17 August 2026</strong> in the madrasa building at the masjid complex.</p>
+    <table style="margin-top:28px">
+      <thead><tr><th>Date</th><th>Event</th><th>School</th></tr></thead>
+      <tbody>
+        <tr><td>5 Rabiul Awwal · 17 Aug 2026</td><td>Fall semester begins</td><td>Open</td></tr>
+        <tr><td>[Add date]</td><td>Parent orientation evening</td><td>Open</td></tr>
+        <tr><td>Muharram</td><td>Ashara Mubaraka</td><td>Closed</td></tr>
+        <tr><td>[Add date]</td><td>Winter break</td><td>Closed</td></tr>
+        <tr><td>Ramadan</td><td>Adjusted timings</td><td>Modified</td></tr>
+        <tr><td>[Add date]</td><td>Last day of the year</td><td>Half day</td></tr>
+      </tbody>
+    </table>
+    <p class="note">Miqaat dates follow the Hijri calendar and are confirmed closer to the date.</p>
+  </div></section>
+</div>
+
+<!-- =================== REGISTER =================== -->
+<div class="page" id="page-register">
+  <div class="page-head"><div class="wrap"><h1>Registration</h1><p>Enrolling now for 2026–2027</p></div></div>
+  <section><div class="wrap">
+    <p class="narrow">Complete the admission application to start the process. Once we receive it, the office will contact you to arrange a visit and confirm placement.</p>
+    <div class="btn-row" style="justify-content:flex-start;margin-top:8px">
+      <a class="btn btn-gold" href="#contact" data-link="contact">Open the application form</a>
+    </div>
+    <p class="note">Point this button at your own Google Form. The Los Angeles form is at forms.gle/yxhCokvp7FeXZQGe9 — make a copy rather than sharing theirs.</p>
+
+    <div class="cards" style="margin-top:44px">
+      <article class="card"><h3>Admission Application</h3><p>Child's details, parent contacts, and program choice.</p><a class="more" href="#contact" data-link="contact">Open form »</a></article>
+      <article class="card"><h3>Immunization Requirements</h3><p>California CDPH requirements for preschool and kindergarten entry.</p><a class="more" href="#contact" data-link="contact">Open form »</a></article>
+      <article class="card"><h3>Emergency &amp; Medical Release</h3><p>Emergency contacts, allergies, and consent to treat.</p><a class="more" href="#contact" data-link="contact">Open form »</a></article>
+    </div>
+  </div></section>
+</div>
+
+<!-- =================== FAQS =================== -->
+<div class="page" id="page-faqs">
+  <div class="page-head"><div class="wrap"><h1>FAQs</h1><p>Questions families ask most often</p></div></div>
+  <section><div class="wrap narrow">
+    <details open><summary>Which ages do you take?</summary><p>Preschool is for children aged 3 and 4. Kindergarten is for children who are 5 as of September 1, 2026.</p></details>
+    <details><summary>What are the hours?</summary><p>Preschool runs 8:30 a.m. to 1:30 p.m. and kindergarten to 2:30 p.m., Monday through Friday. Extended care runs until 4:30 p.m. for either program.</p></details>
+    <details><summary>How much is tuition?</summary><p>Monthly tuition ranges from $853 to $1,153 depending on program and hours, with a 10% discount for each additional child. The full table is on the Times &amp; Tuition page.</p></details>
+    <details><summary>Does my child need to be toilet trained?</summary><p>[Answer for your classroom — parents of three-year-olds will ask this first.]</p></details>
+    <details><summary>Where is the school?</summary><p>In the madrasa building at the masjid complex. [Add the address and parking or drop-off instructions.]</p></details>
+    <details><summary>Is lunch provided, or do children bring their own?</summary><p>[Answer for your program, and note any nut or allergy rules.]</p></details>
+    <details><summary>What is the Montessori part of the day?</summary><p>Children work with hands-on materials at their own pace during a dedicated work period, with the teacher guiding rather than leading from the front.</p></details>
+    <details><summary>When does the year start?</summary><p>Fall semester begins Monday, 5 Rabiul Awwal / 17 August 2026.</p></details>
+  </div></section>
+</div>
+
+<!-- =================== CONTACT =================== -->
+<div class="page" id="page-contact">
+  <div class="page-head"><div class="wrap"><h1>Contact Us</h1><p>We reply within two working days</p></div></div>
+  <section><div class="wrap two-col">
+    <div class="info">
+      <p>Visits are welcome while classes are in session. Bring your child — they will sit in on part of the morning.</p>
+      <dl>
+        <dt>Campus</dt><dd>[Masjid complex name], madrasa building<br>[Street address]<br>Orange County, CA [ZIP]</dd>
+        <dt>Office</dt><dd><a href="mailto:info@rqaoc.org">info@rqaoc.org</a></dd>
+        <dt>Phone</dt><dd><a href="tel:+10000000000">(000) 000-0000</a></dd>
+        <dt>Office hours</dt><dd>Monday – Friday, 8:30 a.m. – 4:30 p.m.</dd>
+        <dt>Careers</dt><dd><a href="mailto:hr@rqaoc.org">hr@rqaoc.org</a></dd>
+      </dl>
+    </div>
+    <form onsubmit="return handleSend(event)">
+      <label for="pname">Your name</label>
+      <input id="pname" name="name" required>
+      <label for="pemail">Email</label>
+      <input id="pemail" name="email" type="email" required>
+      <label for="preason">I am writing about</label>
+      <select id="preason" name="reason">
+        <option>Registration for 2026–2027</option>
+        <option>Booking a visit</option>
+        <option>Tuition and fee assistance</option>
+        <option>Employment</option>
+        <option>Something else</option>
+      </select>
+      <label for="pmsg">Message</label>
+      <textarea id="pmsg" name="message" required></textarea>
+      <div style="margin-top:20px"><button class="btn btn-navy" type="submit" style="border:0;cursor:pointer">Send Message</button></div>
+      <p class="note">This opens your email app. To collect submissions directly, swap it for a Google Form or Formspree endpoint.</p>
+    </form>
+  </div></section>
+</div>
+
+</main>
+
+<div class="footnav">
+  <div class="wrap">
+    <ul>
+      <li><a href="#home" data-link="home">Home</a></li>
+      <li><a href="#about" data-link="about">Our Purpose</a></li>
+      <li><a href="#programs" data-link="programs">Times &amp; Tuition</a></li>
+      <li><a href="#register" data-link="register">Register</a></li>
+      <li><a href="#contact" data-link="contact">Contact Us</a></li>
+    </ul>
+  </div>
+</div>
+
+<footer>
+  <div class="wrap foot-grid">
+    <div><strong>Schedule A Visit</strong>[Masjid complex name]<br>Orange County, CA [ZIP]</div>
+    <div><strong>Interested in a Career</strong><a href="mailto:hr@rqaoc.org">hr@rqaoc.org</a></div>
+    <div><strong>© <span id="yr"></span> All Rights Reserved.</strong>RQA Orange County</div>
+  </div>
+</footer>
+
+<script>
+  var pages = ["home","about","programs","day","calendar","register","faqs","contact"];
+
+  function show(id, push){
+    if(pages.indexOf(id) === -1){ id = "home"; }
+    document.querySelectorAll(".page").forEach(function(p){ p.classList.remove("active"); });
+    document.getElementById("page-" + id).classList.add("active");
+    document.querySelectorAll("nav a").forEach(function(a){ a.classList.toggle("active", a.dataset.link === id); });
+    if(push !== false && location.hash !== "#" + id){ history.pushState({}, "", "#" + id); }
+    window.scrollTo(0,0);
+    document.getElementById("mainnav").classList.remove("open");
+    document.querySelector(".hamburger").setAttribute("aria-expanded","false");
+    closeDrops();
+  }
+
+  function closeDrops(){
+    document.querySelectorAll("nav li.open").forEach(function(li){
+      li.classList.remove("open");
+      var t = li.querySelector(".drop-toggle");
+      if(t){ t.setAttribute("aria-expanded","false"); }
+    });
+  }
+
+  document.addEventListener("click", function(e){
+    var link = e.target.closest("[data-link]");
+    if(link){ e.preventDefault(); show(link.dataset.link); return; }
+
+    var toggle = e.target.closest(".drop-toggle");
+    if(toggle){
+      var li = toggle.parentElement, wasOpen = li.classList.contains("open");
+      closeDrops();
+      if(!wasOpen){ li.classList.add("open"); toggle.setAttribute("aria-expanded","true"); }
+      return;
+    }
+
+    var tab = e.target.closest(".tabrow button");
+    if(tab){
+      document.querySelectorAll(".tabrow button").forEach(function(b){ b.setAttribute("aria-selected","false"); });
+      tab.setAttribute("aria-selected","true");
+      document.querySelectorAll(".tabpanel").forEach(function(p){ p.classList.remove("on"); });
+      document.getElementById(tab.dataset.tab).classList.add("on");
+      return;
+    }
+
+    if(!e.target.closest("nav")){ closeDrops(); }
+  });
+
+  document.querySelector(".hamburger").addEventListener("click", function(){
+    var open = document.getElementById("mainnav").classList.toggle("open");
+    this.setAttribute("aria-expanded", open ? "true" : "false");
+  });
+
+  (function(){
+    var slides = document.querySelectorAll("#slider .slide"), i = 0;
+    if(!slides.length) return;
+    slides[0].classList.add("on");
+    var wrap = document.getElementById("slider");
+    var prev = document.createElement("button"); prev.className="arrow prev"; prev.setAttribute("aria-label","Previous photo"); prev.textContent="‹";
+    var next = document.createElement("button"); next.className="arrow next"; next.setAttribute("aria-label","Next photo"); next.textContent="›";
+    wrap.appendChild(prev); wrap.appendChild(next);
+    function go(n){ slides[i].classList.remove("on"); i=(n+slides.length)%slides.length; slides[i].classList.add("on"); }
+    next.addEventListener("click", function(){ go(i+1); });
+    prev.addEventListener("click", function(){ go(i-1); });
+    setInterval(function(){ go(i+1); }, 6000);
+  })();
+
+  window.addEventListener("popstate", function(){ show((location.hash || "#home").slice(1), false); });
+
+  function handleSend(e){
+    e.preventDefault();
+    var f = e.target;
+    window.location.href = "mailto:info@rqaoc.org?subject="
+      + encodeURIComponent("RQA OC enquiry — " + f.reason.value)
+      + "&body=" + encodeURIComponent(f.message.value + "\n\n" + f.name.value + "\n" + f.email.value);
+    return false;
+  }
+
+  document.getElementById("yr").textContent = new Date().getFullYear();
+  show((location.hash || "#home").slice(1), false);
+</script>
+</body>
+</html>
