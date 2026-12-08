@@ -40,11 +40,15 @@
   .arabic{font-family:"Amiri",serif;direction:rtl}
 
   /* ---------- top bar ---------- */
-  .topbar{background:#fff;text-align:center;padding:16px 0 10px;font-size:14px}
-  .topbar div{margin:5px 0;color:var(--body)}
-  .topbar a{text-decoration:none}
-  .topbar a:hover{color:var(--gold)}
-  .topbar .ic{color:var(--navy);margin-right:7px}
+.topbar{background:#fff;padding:14px 0 12px;font-size:14px}
+.topbar .wrap{display:grid;grid-template-columns:repeat(3,1fr);align-items:center;gap:10px}
+.topbar div{margin:0;color:var(--body);display:flex;align-items:center;justify-content:center;line-height:1.4}
+.topbar a{text-decoration:none}
+.topbar a:hover{color:var(--gold)}
+.topbar .ic{color:var(--navy);margin-right:7px;flex:0 0 auto}
+@media(max-width:860px){
+  .topbar .wrap{grid-template-columns:1fr;gap:6px}
+}
 
   /* ---------- nav ---------- */
   header{position:sticky;top:0;z-index:70;background:#fff;border-top:1px solid var(--line);border-bottom:1px solid var(--line)}
