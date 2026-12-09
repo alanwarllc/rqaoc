@@ -170,9 +170,30 @@
   .info dt{font-weight:700;font-size:13px;letter-spacing:.08em;text-transform:uppercase;color:var(--slate);margin-top:22px}
   .info dd{margin:4px 0 0;font-size:16px;color:var(--body)}
   label{display:block;font-size:14px;font-weight:600;color:var(--navy);margin:16px 0 6px}
-  input,select,textarea{width:100%;padding:12px 14px;border:1px solid var(--line);font-family:inherit;font-size:15px;background:#fff}
+  label b{color:var(--maroon);font-weight:700}
+  input,select,textarea{width:100%;padding:12px 14px;border:1px solid var(--line);font-family:inherit;font-size:15px;background:#fff;color:var(--body)}
+  input:focus,select:focus,textarea:focus{border-color:var(--navy)}
   textarea{min-height:140px;resize:vertical}
   .note{font-size:13px;color:var(--slate);margin-top:14px}
+
+  /* ---------- forms ---------- */
+  .rqa-form{max-width:820px;margin-top:8px}
+  .rqa-form fieldset{border:1px solid var(--line);padding:8px 26px 26px;margin:0 0 26px;background:#fff}
+  .rqa-form legend{font-family:"Playfair Display",serif;font-size:21px;font-weight:600;color:var(--maroon);padding:0 10px}
+  .grid-2{display:grid;grid-template-columns:1fr 1fr;gap:0 22px}
+  .rqa-form .check{display:flex;align-items:center;gap:10px;font-weight:400;color:var(--body);margin-top:20px}
+  .rqa-form .check input{width:auto;padding:0}
+  .hp{position:absolute;left:-9999px;width:1px;height:1px;opacity:0}
+  .form-actions{display:flex;align-items:center;gap:20px;flex-wrap:wrap;margin-top:22px}
+  .rqa-form button{border:0;cursor:pointer}
+  .rqa-form button[disabled]{opacity:.55;cursor:default}
+  .form-status{margin:0;font-size:14px;font-weight:600}
+  .form-status.ok{color:#1C7A4A}
+  .form-status.err{color:var(--maroon)}
+  .form-done{background:#fff;border:1px solid var(--line);border-left:5px solid var(--gold);padding:26px 28px;max-width:820px}
+  .form-done h3{margin-bottom:6px}
+  .form-done p{margin:0}
+  @media(max-width:760px){ .grid-2{grid-template-columns:1fr} }
 
   /* ---------- footer ---------- */
   .footnav{background:#fff;border-top:1px solid var(--line);padding:18px 0}
@@ -490,16 +511,62 @@
 <div class="page" id="page-register">
   <div class="page-head"><div class="wrap"><h1>Registration</h1><p>Enrolling now for 2026–2027</p></div></div>
   <section><div class="wrap">
-    <p class="narrow">Complete the admission application to start the process. Once we receive it, the office will contact you to arrange a visit and confirm placement.</p>
-    <div class="btn-row" style="justify-content:flex-start;margin-top:8px">
-      <a class="btn btn-gold" href="#contact" data-link="contact">Open the application form</a>
-    </div>
-    <p class="note">Point this button at your own Google Form. The Los Angeles form is at forms.gle/yxhCokvp7FeXZQGe9 — make a copy rather than sharing theirs.</p>
+    <p class="narrow">Complete the application below. Once we receive it, the office will contact you to arrange a visit and confirm placement.</p>
+
+    <form class="rqa-form" data-form="Admission Application" onsubmit="return rqaSubmit(event)">
+      <fieldset>
+        <legend>Child</legend>
+        <div class="grid-2">
+          <div><label for="cfirst">Child's first name <b>*</b></label><input id="cfirst" name="Child first name" required></div>
+          <div><label for="clast">Child's last name <b>*</b></label><input id="clast" name="Child last name" required></div>
+          <div><label for="cdob">Date of birth <b>*</b></label><input id="cdob" name="Date of birth" type="date" required></div>
+          <div><label for="cprog">Program <b>*</b></label>
+            <select id="cprog" name="Program" required>
+              <option value="">Choose a program</option>
+              <option>Preschool — Standard Day (8:30 – 1:30)</option>
+              <option>Preschool — Extended Care (8:30 – 4:30)</option>
+              <option>Kindergarten — Standard Day (8:30 – 2:30)</option>
+              <option>Kindergarten — Extended Care (8:30 – 4:30)</option>
+              <option>Not sure yet</option>
+            </select>
+          </div>
+        </div>
+        <label for="cits">ITS number</label>
+        <input id="cits" name="ITS number" inputmode="numeric">
+      </fieldset>
+
+      <fieldset>
+        <legend>Parent or guardian</legend>
+        <div class="grid-2">
+          <div><label for="pfull">Full name <b>*</b></label><input id="pfull" name="Parent name" required></div>
+          <div><label for="prel">Relationship to child</label><input id="prel" name="Relationship" placeholder="Mother, father, guardian"></div>
+          <div><label for="pmail2">Email <b>*</b></label><input id="pmail2" name="Email" type="email" required></div>
+          <div><label for="pphone">Phone <b>*</b></label><input id="pphone" name="Phone" type="tel" required></div>
+        </div>
+        <label for="paddr">Home address</label>
+        <input id="paddr" name="Address">
+      </fieldset>
+
+      <fieldset>
+        <legend>Anything else</legend>
+        <label for="pprev">Previous school or daycare</label>
+        <input id="pprev" name="Previous school">
+        <label for="pnotes">Allergies, medical needs, or notes for the teachers</label>
+        <textarea id="pnotes" name="Notes"></textarea>
+        <label class="check"><input type="checkbox" name="Sibling" value="Yes"> We are enrolling more than one child this year</label>
+      </fieldset>
+
+      <input type="text" name="_website" class="hp" tabindex="-1" autocomplete="off" aria-hidden="true">
+      <div class="form-actions">
+        <button class="btn btn-gold" type="submit">Submit Application</button>
+        <p class="form-status" role="status" aria-live="polite"></p>
+      </div>
+    </form>
 
     <div class="cards" style="margin-top:44px">
-      <article class="card"><h3>Admission Application</h3><p>Child's details, parent contacts, and program choice.</p><a class="more" href="#contact" data-link="contact">Open form »</a></article>
-      <article class="card"><h3>Immunization Requirements</h3><p>California CDPH requirements for preschool and kindergarten entry.</p><a class="more" href="#contact" data-link="contact">Open form »</a></article>
-      <article class="card"><h3>Emergency &amp; Medical Release</h3><p>Emergency contacts, allergies, and consent to treat.</p><a class="more" href="#contact" data-link="contact">Open form »</a></article>
+      <article class="card"><h3>Immunization Requirements</h3><p>California CDPH requirements for preschool and kindergarten entry.</p><a class="more" href="#contact" data-link="contact">Ask the office »</a></article>
+      <article class="card"><h3>Emergency &amp; Medical Release</h3><p>Emergency contacts, allergies, and consent to treat — completed on the first day.</p><a class="more" href="#contact" data-link="contact">Ask the office »</a></article>
+      <article class="card"><h3>Questions first?</h3><p>Book a visit and sit in on a morning before you apply.</p><a class="more" href="#contact" data-link="contact">Contact us »</a></article>
     </div>
   </div></section>
 </div>
@@ -533,23 +600,28 @@
         <dt>Careers</dt><dd><a href="mailto:hr@rqaoc.org">hr@rqaoc.org</a></dd>
       </dl>
     </div>
-    <form onsubmit="return handleSend(event)">
-      <label for="pname">Your name</label>
-      <input id="pname" name="name" required>
-      <label for="pemail">Email</label>
-      <input id="pemail" name="email" type="email" required>
-      <label for="preason">I am writing about</label>
-      <select id="preason" name="reason">
+    <form class="rqa-form" data-form="Contact Enquiry" onsubmit="return rqaSubmit(event)">
+      <label for="pname">Your name <b>*</b></label>
+      <input id="pname" name="Name" required>
+      <label for="pemail">Email <b>*</b></label>
+      <input id="pemail" name="Email" type="email" required>
+      <label for="pphone2">Phone</label>
+      <input id="pphone2" name="Phone" type="tel">
+      <label for="preason">I am writing about <b>*</b></label>
+      <select id="preason" name="Subject" required>
         <option>Registration for 2026–2027</option>
         <option>Booking a visit</option>
         <option>Tuition and fee assistance</option>
         <option>Employment</option>
         <option>Something else</option>
       </select>
-      <label for="pmsg">Message</label>
-      <textarea id="pmsg" name="message" required></textarea>
-      <div style="margin-top:20px"><button class="btn btn-navy" type="submit" style="border:0;cursor:pointer">Send Message</button></div>
-      <p class="note">This opens your email app. To collect submissions directly, swap it for a Google Form or Formspree endpoint.</p>
+      <label for="pmsg">Message <b>*</b></label>
+      <textarea id="pmsg" name="Message" required></textarea>
+      <input type="text" name="_website" class="hp" tabindex="-1" autocomplete="off" aria-hidden="true">
+      <div class="form-actions">
+        <button class="btn btn-navy" type="submit">Send Message</button>
+        <p class="form-status" role="status" aria-live="polite"></p>
+      </div>
     </form>
   </div></section>
 </div>
@@ -644,12 +716,76 @@
 
   window.addEventListener("popstate", function(){ show((location.hash || "#home").slice(1), false); });
 
-  function handleSend(e){
+  /* ============================================================
+     FORM SUBMISSIONS
+     Paste your endpoint URL between the quotes below. Two options:
+       1. Google Apps Script  — see apps-script/Code.gs in this repo.
+          The URL looks like https://script.google.com/macros/s/AKfyc.../exec
+       2. Formspree           — https://formspree.io/f/xxxxxxx
+     Leave it empty and the forms fall back to opening the visitor's
+     email app, so the site still works before you set this up.
+     ============================================================ */
+  var FORM_ENDPOINT = "";
+  var FALLBACK_EMAIL = "info@rqaoc.org";
+
+  function rqaSubmit(e){
     e.preventDefault();
-    var f = e.target;
-    window.location.href = "mailto:info@rqaoc.org?subject="
-      + encodeURIComponent("RQA OC enquiry — " + f.reason.value)
-      + "&body=" + encodeURIComponent(f.message.value + "\n\n" + f.name.value + "\n" + f.email.value);
+    var form = e.target;
+    var btn = form.querySelector("button[type=submit]");
+    var status = form.querySelector(".form-status");
+    var label = form.dataset.form || "Website form";
+
+    if(form.querySelector("[name=_website]") && form.querySelector("[name=_website]").value){
+      return false; /* spam bot filled the hidden field */
+    }
+
+    var data = {};
+    new FormData(form).forEach(function(v,k){ if(k.charAt(0) !== "_"){ data[k] = v; } });
+    data["Form"] = label;
+    data["Submitted"] = new Date().toLocaleString();
+    data["Page"] = location.href;
+
+    if(!FORM_ENDPOINT){
+      var body = Object.keys(data).filter(function(k){ return ["Form","Page"].indexOf(k) === -1; })
+        .map(function(k){ return k + ": " + data[k]; }).join("\n");
+      window.location.href = "mailto:" + FALLBACK_EMAIL
+        + "?subject=" + encodeURIComponent(label + " — RQA Orange County")
+        + "&body=" + encodeURIComponent(body);
+      return false;
+    }
+
+    var original = btn.textContent;
+    btn.disabled = true; btn.textContent = "Sending…";
+    status.className = "form-status"; status.textContent = "";
+
+    var isFormspree = /formspree\.io/.test(FORM_ENDPOINT);
+    var request = isFormspree
+      ? fetch(FORM_ENDPOINT, {
+          method: "POST",
+          headers: {"Content-Type":"application/json","Accept":"application/json"},
+          body: JSON.stringify(data)
+        }).then(function(r){ if(!r.ok){ throw new Error("rejected"); } })
+      : fetch(FORM_ENDPOINT, {
+          method: "POST", mode: "no-cors",
+          headers: {"Content-Type":"application/x-www-form-urlencoded"},
+          body: new URLSearchParams(data).toString()
+        });
+
+    request.then(function(){
+      var done = document.createElement("div");
+      done.className = "form-done";
+      done.innerHTML = "<h3>Thank you — we have your " +
+        (label === "Admission Application" ? "application" : "message") + ".</h3>" +
+        "<p>The office will be in touch within two working days. If it is urgent, call " +
+        "<a href='tel:+18327959103'>(832) 795-9103</a>.</p>";
+      form.parentNode.replaceChild(done, form);
+      done.scrollIntoView({block:"center", behavior:"smooth"});
+    }).catch(function(){
+      btn.disabled = false; btn.textContent = original;
+      status.className = "form-status err";
+      status.textContent = "That did not go through. Please email " + FALLBACK_EMAIL + " instead.";
+    });
+
     return false;
   }
 
